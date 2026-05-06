@@ -1,0 +1,173 @@
+.main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.back {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.back:hover { color: var(--primary); }
+
+.arenaBtn {
+  padding: 0.55rem 1.1rem;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.arenaBtn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+}
+
+.card[data-type="normal"]   { background: linear-gradient(135deg, #ffffff 60%, #ecebd5); }
+.card[data-type="fire"]     { background: linear-gradient(135deg, #ffffff 60%, #ffd9a8); }
+.card[data-type="water"]    { background: linear-gradient(135deg, #ffffff 60%, #c4d5fb); }
+.card[data-type="electric"] { background: linear-gradient(135deg, #ffffff 60%, #fff0a8); }
+.card[data-type="grass"]    { background: linear-gradient(135deg, #ffffff 60%, #c8edb6); }
+.card[data-type="ice"]      { background: linear-gradient(135deg, #ffffff 60%, #d6f1f1); }
+.card[data-type="fighting"] { background: linear-gradient(135deg, #ffffff 60%, #f1c4c0); }
+.card[data-type="poison"]   { background: linear-gradient(135deg, #ffffff 60%, #e0baea); }
+.card[data-type="ground"]   { background: linear-gradient(135deg, #ffffff 60%, #f0e1b3); }
+.card[data-type="flying"]   { background: linear-gradient(135deg, #ffffff 60%, #d8cefb); }
+.card[data-type="psychic"]  { background: linear-gradient(135deg, #ffffff 60%, #fcc6d8); }
+.card[data-type="bug"]      { background: linear-gradient(135deg, #ffffff 60%, #d8e08c); }
+.card[data-type="rock"]     { background: linear-gradient(135deg, #ffffff 60%, #e1d39c); }
+.card[data-type="ghost"]    { background: linear-gradient(135deg, #ffffff 60%, #c9bbe0); }
+.card[data-type="dragon"]   { background: linear-gradient(135deg, #ffffff 60%, #c5a7ff); }
+.card[data-type="dark"]     { background: linear-gradient(135deg, #ffffff 60%, #c9b9a8); }
+.card[data-type="steel"]    { background: linear-gradient(135deg, #ffffff 60%, #e3e3ee); }
+.card[data-type="fairy"]    { background: linear-gradient(135deg, #ffffff 60%, #ffd0db); }
+
+@media (max-width: 720px) {
+  .card {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+}
+
+.imageCol {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,0.5);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.imageCol :global(img) {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.id {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  margin: 0 0 0.75rem;
+  font-size: 2.2rem;
+  text-transform: capitalize;
+  letter-spacing: -0.02em;
+}
+
+.types {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.typeChip {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  font-weight: 600;
+}
+
+.description {
+  margin: 0 0 1.25rem;
+  color: var(--text);
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.metaCell {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+}
+
+.metaLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.metaValue {
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-top: 0.15rem;
+}
+
+.stats {
+  margin-top: 0.5rem;
+}
+
+.statsTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
