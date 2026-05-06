@@ -59,3 +59,23 @@ export const TYPE_LIST: PokemonType[] = [
   'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug',
   'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy',
 ];
+
+const SPRITE_BASE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions';
+
+export interface PixelSprite {
+  label: string;
+  generation: string;
+  url: string;
+  animated?: boolean;
+}
+
+export function getPixelSprites(id: number): PixelSprite[] {
+  return [
+    { label: 'Red / Blue', generation: 'Gen I', url: `${SPRITE_BASE}/generation-i/red-blue/${id}.png` },
+    { label: 'Yellow', generation: 'Gen I', url: `${SPRITE_BASE}/generation-i/yellow/${id}.png` },
+    { label: 'Crystal', generation: 'Gen II', url: `${SPRITE_BASE}/generation-ii/crystal/${id}.png` },
+    { label: 'Emerald', generation: 'Gen III', url: `${SPRITE_BASE}/generation-iii/emerald/${id}.png` },
+    { label: 'HeartGold / SoulSilver', generation: 'Gen IV', url: `${SPRITE_BASE}/generation-iv/heartgold-soulsilver/${id}.png` },
+    { label: 'Black / White (animated)', generation: 'Gen V', url: `${SPRITE_BASE}/generation-v/black-white/animated/${id}.gif`, animated: true },
+  ];
+}

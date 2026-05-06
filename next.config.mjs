@@ -5,6 +5,8 @@ const nextConfig = {
       { protocol: 'https', hostname: 'raw.githubusercontent.com', pathname: '/PokeAPI/sprites/**' },
       { protocol: 'https', hostname: 'assets.pokemon.com' },
     ],
+    formats: ['image/webp'],
+    dangerouslyAllowSVG: false,
   },
 };
 

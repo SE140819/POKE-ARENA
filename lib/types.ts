@@ -18,6 +18,20 @@ export interface PokemonSprites {
   official: string;
 }
 
+export type DamageClass = 'physical' | 'special' | 'status';
+
+export interface Move {
+  name: string;
+  type: PokemonType;
+  power: number | null;
+  accuracy: number | null;
+  pp: number | null;
+  priority: number;
+  damageClass: DamageClass;
+  learnMethod: string;
+  level: number;
+}
+
 export interface Pokemon {
   id: number;
   name: string;
@@ -28,4 +42,5 @@ export interface Pokemon {
   stats: PokemonStats;
   sprites: PokemonSprites;
   description: string;
+  moves: Move[];
 }

@@ -9,6 +9,14 @@ const API_BASE = 'https://pokeapi.co/api/v2';
 interface ApiPokemonStat { base_stat: number; stat: { name: string } }
 interface ApiPokemonType { type: { name: string } }
 interface ApiPokemonAbility { ability: { name: string } }
+interface ApiPokemonMove {
+  move: { name: string; url: string };
+  version_group_details: {
+    level_learned_at: number;
+    move_learn_method: { name: string };
+    version_group: { name: string };
+  }[];
+}
 interface ApiPokemon {
   id: number;
   name: string;
@@ -17,6 +25,7 @@ interface ApiPokemon {
   types: ApiPokemonType[];
   abilities: ApiPokemonAbility[];
   stats: ApiPokemonStat[];
+  moves: ApiPokemonMove[];
   sprites: {
     front_default: string;
     front_shiny: string;
@@ -25,6 +34,27 @@ interface ApiPokemon {
 }
 interface ApiSpecies {
   flavor_text_entries: { flavor_text: string; language: { name: string } }[];
+}
+interface ApiMoveDetail {
+  name: string;
+  type: { name: string };
+  power: number | null;
+  accuracy: number | null;
+  pp: number | null;
+  priority: number;
+  damage_class: { name: string };
+}
+
+interface CleanMove {
+  name: string;
+  type: string;
+  power: number | null;
+  accuracy: number | null;
+  pp: number | null;
+  priority: number;
+  damageClass: string;
+  learnMethod: string;
+  level: number;
 }
 
 interface CleanPokemon {
@@ -40,6 +70,7 @@ interface CleanPokemon {
   };
   sprites: { default: string; shiny: string; official: string };
   description: string;
+  moves: CleanMove[];
 }
 
 const STAT_KEY: Record<string, keyof CleanPokemon['stats']> = {
@@ -62,6 +93,45 @@ function pickEnglishFlavor(species: ApiSpecies): string {
   return (entry?.flavor_text ?? '').replace(/[\f\n\r]+/g, ' ').trim();
 }
 
+const MOVE_VERSION = 'yellow';
+const moveCache = new Map<string, ApiMoveDetail>();
+
+async function getMoveDetail(name: string, url: string): Promise<ApiMoveDetail> {
+  let cached = moveCache.get(name);
+  if (cached) return cached;
+  cached = await fetchJson<ApiMoveDetail>(url);
+  moveCache.set(name, cached);
+  return cached;
+}
+
+async function buildMoves(pokemon: ApiPokemon): Promise<CleanMove[]> {
+  const filtered: { entry: ApiPokemonMove; method: string; level: number }[] = [];
+  for (const m of pokemon.moves) {
+    const v = m.version_group_details.find((x) => x.version_group.name === MOVE_VERSION);
+    if (!v) continue;
+    filtered.push({ entry: m, method: v.move_learn_method.name, level: v.level_learned_at });
+  }
+
+  const details = await Promise.all(
+    filtered.map((f) => getMoveDetail(f.entry.move.name, f.entry.move.url)),
+  );
+
+  return filtered.map((f, i) => {
+    const d = details[i];
+    return {
+      name: d.name,
+      type: d.type.name,
+      power: d.power,
+      accuracy: d.accuracy,
+      pp: d.pp,
+      priority: d.priority,
+      damageClass: d.damage_class.name,
+      learnMethod: f.method,
+      level: f.level,
+    };
+  });
+}
+
 async function buildOne(id: number): Promise<CleanPokemon> {
   const [pokemon, species] = await Promise.all([
     fetchJson<ApiPokemon>(`${API_BASE}/pokemon/${id}`),
@@ -73,6 +143,8 @@ async function buildOne(id: number): Promise<CleanPokemon> {
     const key = STAT_KEY[s.stat.name];
     if (key) stats[key] = s.base_stat;
   }
+
+  const moves = await buildMoves(pokemon);
 
   return {
     id: pokemon.id,
@@ -88,6 +160,7 @@ async function buildOne(id: number): Promise<CleanPokemon> {
       official: pokemon.sprites.other['official-artwork'].front_default,
     },
     description: pickEnglishFlavor(species),
+    moves,
   };
 }
 

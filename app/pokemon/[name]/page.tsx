@@ -1,9 +1,27 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { StatBar } from '@/components/StatBar/StatBar';
-import { getAllPokemon, getPokemonByName } from '@/lib/pokemon';
+import { PixelSprites } from '@/components/PixelSprites/PixelSprites';
+import { MovesList } from '@/components/MovesList/MovesList';
+import { getAllPokemon, getPokemonByName, getPixelSprites } from '@/lib/pokemon';
 import styles from './page.module.css';
+
+function findPublicAsset(rel: string): string | undefined {
+  return existsSync(join(process.cwd(), 'public', rel)) ? `/${rel}` : undefined;
+}
+
+function findCustomSprite(dir: string, name: string): { url: string; animated?: boolean } | undefined {
+  const webp = findPublicAsset(`${dir}/${name}.webp`);
+  if (webp) return { url: webp, animated: true };
+  const gif = findPublicAsset(`${dir}/${name}.gif`);
+  if (gif) return { url: gif, animated: true };
+  const png = findPublicAsset(`${dir}/${name}.png`);
+  if (png) return { url: png };
+  return undefined;
+}
 
 interface PageProps {
   params: Promise<{ name: string }>;
@@ -91,6 +109,15 @@ export default async function PokemonDetailPage({ params }: PageProps) {
           </section>
         </div>
       </article>
+
+      <PixelSprites
+        sprites={getPixelSprites(pokemon.id)}
+        pokemonName={pokemon.name}
+        customSprite={findCustomSprite('pixel-generated', pokemon.name)}
+        aiSprite={findCustomSprite('pixel-ai', pokemon.name)}
+      />
+
+      <MovesList moves={pokemon.moves ?? []} />
     </main>
   );
 }
