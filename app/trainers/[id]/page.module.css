@@ -1,0 +1,181 @@
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.back:hover { color: var(--primary); }
+
+.card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.imageCol {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(45deg, #f3f4f6 25%, transparent 25%),
+    linear-gradient(-45deg, #f3f4f6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f3f4f6 75%),
+    linear-gradient(-45deg, transparent 75%, #f3f4f6 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.spriteImg {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  height: auto;
+  max-height: 220px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.region {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.description {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.teamSection {
+  margin-top: 1.5rem;
+}
+
+.teamHeading {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.85rem;
+}
+
+.teamCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.teamCard[data-type="normal"]   { background: linear-gradient(180deg, #ffffff, #ecebd5); }
+.teamCard[data-type="fire"]     { background: linear-gradient(180deg, #ffffff, #ffd9a8); }
+.teamCard[data-type="water"]    { background: linear-gradient(180deg, #ffffff, #c4d5fb); }
+.teamCard[data-type="electric"] { background: linear-gradient(180deg, #ffffff, #fff0a8); }
+.teamCard[data-type="grass"]    { background: linear-gradient(180deg, #ffffff, #c8edb6); }
+.teamCard[data-type="ice"]      { background: linear-gradient(180deg, #ffffff, #d6f1f1); }
+.teamCard[data-type="fighting"] { background: linear-gradient(180deg, #ffffff, #f1c4c0); }
+.teamCard[data-type="poison"]   { background: linear-gradient(180deg, #ffffff, #e0baea); }
+.teamCard[data-type="ground"]   { background: linear-gradient(180deg, #ffffff, #f0e1b3); }
+.teamCard[data-type="flying"]   { background: linear-gradient(180deg, #ffffff, #d8cefb); }
+.teamCard[data-type="psychic"]  { background: linear-gradient(180deg, #ffffff, #fcc6d8); }
+.teamCard[data-type="bug"]      { background: linear-gradient(180deg, #ffffff, #d8e08c); }
+.teamCard[data-type="rock"]     { background: linear-gradient(180deg, #ffffff, #e1d39c); }
+.teamCard[data-type="ghost"]    { background: linear-gradient(180deg, #ffffff, #c9bbe0); }
+.teamCard[data-type="dragon"]   { background: linear-gradient(180deg, #ffffff, #c5a7ff); }
+.teamCard[data-type="dark"]     { background: linear-gradient(180deg, #ffffff, #c9b9a8); }
+.teamCard[data-type="steel"]    { background: linear-gradient(180deg, #ffffff, #e3e3ee); }
+.teamCard[data-type="fairy"]    { background: linear-gradient(180deg, #ffffff, #ffd0db); }
+
+.teamCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.level {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 0.1rem 0.45rem;
+  background: var(--text);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+}
+
+.memberName {
+  margin: 0.4rem 0 0.4rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  font-size: 0.95rem;
+}
+
+.types {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.typeChip {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  font-weight: 700;
+}
+
+.unknown {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+}

@@ -54,9 +54,14 @@ export default async function PokemonDetailPage({ params }: PageProps) {
     <main className={styles.main}>
       <div className={styles.topRow}>
         <Link href="/" className={styles.back}>← Quay lại Pokedex</Link>
-        <Link href={`/pokemon/${name}/arena`} className={styles.arenaBtn}>
-          Vào Arena 3D →
-        </Link>
+        <div className={styles.actionRow}>
+          <Link href={`/pokemon/${name}/cast`} className={styles.castBtn}>
+            ⚔ Ra chiêu
+          </Link>
+          <Link href={`/pokemon/${name}/arena`} className={styles.arenaBtn}>
+            Vào Arena 3D →
+          </Link>
+        </div>
       </div>
 
       <article className={styles.card} data-type={primaryType}>

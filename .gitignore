@@ -39,6 +39,8 @@ next-env.d.ts
 scripts/triposr-env/
 scripts/tmp/
 scripts/*.log
+scripts/__pycache__/
+**/__pycache__/
 
 # logs
 *.log

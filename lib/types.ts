@@ -44,3 +44,18 @@ export interface Pokemon {
   description: string;
   moves: Move[];
 }
+
+export interface TrainerTeamMember {
+  pokemon: string;
+  level: number;
+}
+
+export interface Trainer {
+  id: string;
+  name: string;
+  title: string;
+  region: string;
+  spriteSlug: string;
+  description: string;
+  team: TrainerTeamMember[];
+}

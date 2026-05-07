@@ -20,6 +20,12 @@
 
 .back:hover { color: var(--primary); }
 
+.actionRow {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .arenaBtn {
   padding: 0.55rem 1.1rem;
   background: var(--primary);
@@ -33,6 +39,21 @@
 .arenaBtn:hover {
   background: var(--primary-hover);
   transform: translateY(-1px);
+}
+
+.castBtn {
+  padding: 0.55rem 1.1rem;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.castBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(236, 72, 153, 0.4);
 }
 
 .card {

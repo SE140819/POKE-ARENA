@@ -1,0 +1,201 @@
+[
+  {
+    "id": "red",
+    "name": "Red",
+    "title": "Pokemon Trainer huyền thoại",
+    "region": "Kanto",
+    "spriteSlug": "red-gen3",
+    "description": "Hiện vô địch của Indigo League, hiện ẩn cư trên đỉnh Mt. Silver.",
+    "team": [
+      { "pokemon": "pikachu", "level": 81 },
+      { "pokemon": "lapras", "level": 80 },
+      { "pokemon": "snorlax", "level": 82 },
+      { "pokemon": "venusaur", "level": 84 },
+      { "pokemon": "charizard", "level": 84 },
+      { "pokemon": "blastoise", "level": 84 }
+    ]
+  },
+  {
+    "id": "blue",
+    "name": "Blue",
+    "title": "Cựu Champion / Đối thủ chính",
+    "region": "Kanto",
+    "spriteSlug": "blue-gen3",
+    "description": "Cháu của Giáo sư Oak. Lần đầu trở thành Champion sau khi đánh bại Tứ Đại Thiên Vương.",
+    "team": [
+      { "pokemon": "pidgeot", "level": 59 },
+      { "pokemon": "alakazam", "level": 57 },
+      { "pokemon": "rhydon", "level": 59 },
+      { "pokemon": "gyarados", "level": 61 },
+      { "pokemon": "exeggutor", "level": 61 },
+      { "pokemon": "charizard", "level": 65 }
+    ]
+  },
+  {
+    "id": "brock",
+    "name": "Brock",
+    "title": "Pewter Gym Leader",
+    "region": "Kanto",
+    "spriteSlug": "brock-gen3",
+    "description": "Trainer hệ Đá. Boulder Badge — phù hiệu đầu tiên của hành trình Kanto.",
+    "team": [
+      { "pokemon": "geodude", "level": 12 },
+      { "pokemon": "onix", "level": 14 }
+    ]
+  },
+  {
+    "id": "misty",
+    "name": "Misty",
+    "title": "Cerulean Gym Leader",
+    "region": "Kanto",
+    "spriteSlug": "misty-gen3",
+    "description": "Trainer hệ Nước. Cascade Badge — phù hiệu thứ hai.",
+    "team": [
+      { "pokemon": "staryu", "level": 18 },
+      { "pokemon": "starmie", "level": 21 }
+    ]
+  },
+  {
+    "id": "lt-surge",
+    "name": "Lt. Surge",
+    "title": "Vermilion Gym Leader",
+    "region": "Kanto",
+    "spriteSlug": "ltsurge-gen3",
+    "description": "Trainer hệ Điện. Thunder Badge — phù hiệu thứ ba.",
+    "team": [
+      { "pokemon": "voltorb", "level": 21 },
+      { "pokemon": "pikachu", "level": 18 },
+      { "pokemon": "raichu", "level": 24 }
+    ]
+  },
+  {
+    "id": "erika",
+    "name": "Erika",
+    "title": "Celadon Gym Leader",
+    "region": "Kanto",
+    "spriteSlug": "erika-gen3",
+    "description": "Trainer hệ Cỏ. Rainbow Badge — phù hiệu thứ tư.",
+    "team": [
+      { "pokemon": "victreebel", "level": 29 },
+      { "pokemon": "tangela", "level": 24 },
+      { "pokemon": "vileplume", "level": 29 }
+    ]
+  },
+  {
+    "id": "koga",
+    "name": "Koga",
+    "title": "Fuchsia Gym Leader",
+    "region": "Kanto",
+    "spriteSlug": "koga-gen3",
+    "description": "Trainer hệ Độc, ninja. Soul Badge — phù hiệu thứ năm.",
+    "team": [
+      { "pokemon": "koffing", "level": 37 },
+      { "pokemon": "muk", "level": 39 },
+      { "pokemon": "koffing", "level": 37 },
+      { "pokemon": "weezing", "level": 43 }
+    ]
+  },
+  {
+    "id": "sabrina",
+    "name": "Sabrina",
+    "title": "Saffron Gym Leader",
+    "region": "Kanto",
+    "spriteSlug": "sabrina-gen3",
+    "description": "Trainer hệ Tâm Linh, có khả năng siêu nhiên. Marsh Badge — phù hiệu thứ sáu.",
+    "team": [
+      { "pokemon": "kadabra", "level": 38 },
+      { "pokemon": "mr-mime", "level": 37 },
+      { "pokemon": "venomoth", "level": 38 },
+      { "pokemon": "alakazam", "level": 43 }
+    ]
+  },
+  {
+    "id": "blaine",
+    "name": "Blaine",
+    "title": "Cinnabar Gym Leader",
+    "region": "Kanto",
+    "spriteSlug": "blaine-gen3",
+    "description": "Trainer hệ Lửa, mê đố vui. Volcano Badge — phù hiệu thứ bảy.",
+    "team": [
+      { "pokemon": "growlithe", "level": 42 },
+      { "pokemon": "ponyta", "level": 40 },
+      { "pokemon": "rapidash", "level": 42 },
+      { "pokemon": "arcanine", "level": 47 }
+    ]
+  },
+  {
+    "id": "giovanni",
+    "name": "Giovanni",
+    "title": "Viridian Gym Leader / Trùm Team Rocket",
+    "region": "Kanto",
+    "spriteSlug": "giovanni-gen3",
+    "description": "Trainer hệ Đất. Earth Badge — phù hiệu cuối, đồng thời là thủ lĩnh Team Rocket.",
+    "team": [
+      { "pokemon": "rhyhorn", "level": 45 },
+      { "pokemon": "dugtrio", "level": 42 },
+      { "pokemon": "nidoqueen", "level": 44 },
+      { "pokemon": "nidoking", "level": 45 },
+      { "pokemon": "rhydon", "level": 50 }
+    ]
+  },
+  {
+    "id": "lorelei",
+    "name": "Lorelei",
+    "title": "Tứ Đại Thiên Vương — Băng",
+    "region": "Kanto",
+    "spriteSlug": "lorelei-gen3",
+    "description": "Thành viên đầu của Elite Four, chuyên gia hệ Băng.",
+    "team": [
+      { "pokemon": "dewgong", "level": 54 },
+      { "pokemon": "cloyster", "level": 53 },
+      { "pokemon": "slowbro", "level": 54 },
+      { "pokemon": "jynx", "level": 56 },
+      { "pokemon": "lapras", "level": 56 }
+    ]
+  },
+  {
+    "id": "bruno",
+    "name": "Bruno",
+    "title": "Tứ Đại Thiên Vương — Cận chiến",
+    "region": "Kanto",
+    "spriteSlug": "bruno-gen3",
+    "description": "Thành viên thứ hai của Elite Four, chuyên gia hệ Đấu sĩ.",
+    "team": [
+      { "pokemon": "onix", "level": 53 },
+      { "pokemon": "hitmonchan", "level": 55 },
+      { "pokemon": "hitmonlee", "level": 55 },
+      { "pokemon": "onix", "level": 56 },
+      { "pokemon": "machamp", "level": 58 }
+    ]
+  },
+  {
+    "id": "agatha",
+    "name": "Agatha",
+    "title": "Tứ Đại Thiên Vương — Ma",
+    "region": "Kanto",
+    "spriteSlug": "agatha-gen3",
+    "description": "Thành viên thứ ba của Elite Four, chuyên gia hệ Ma.",
+    "team": [
+      { "pokemon": "gengar", "level": 56 },
+      { "pokemon": "golbat", "level": 56 },
+      { "pokemon": "haunter", "level": 55 },
+      { "pokemon": "arbok", "level": 58 },
+      { "pokemon": "gengar", "level": 60 }
+    ]
+  },
+  {
+    "id": "lance",
+    "name": "Lance",
+    "title": "Tứ Đại Thiên Vương — Rồng",
+    "region": "Kanto",
+    "spriteSlug": "lance-gen3",
+    "description": "Thành viên cuối của Elite Four, chuyên gia hệ Rồng.",
+    "team": [
+      { "pokemon": "gyarados", "level": 58 },
+      { "pokemon": "dragonair", "level": 56 },
+      { "pokemon": "dragonair", "level": 56 },
+      { "pokemon": "aerodactyl", "level": 60 },
+      { "pokemon": "dragonite", "level": 62 }
+    ]
+  }
+]

@@ -21,9 +21,16 @@
   font-size: 0.95rem;
 }
 
+.navLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
 .galleryLink {
   display: inline-block;
-  margin-top: 0.5rem;
   padding: 0.4rem 0.9rem;
   background: linear-gradient(135deg, #10b981, #3b82f6);
   color: #fff;
@@ -34,6 +41,19 @@
 }
 
 .galleryLink:hover { transform: translateY(-1px); }
+
+.trainersLink {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: transform 0.15s ease;
+}
+
+.trainersLink:hover { transform: translateY(-1px); }
 
 .controls {
   display: flex;

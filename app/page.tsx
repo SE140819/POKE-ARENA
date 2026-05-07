@@ -31,7 +31,10 @@ export default async function HomePage({ searchParams }: PageProps) {
       <header className={styles.header}>
         <h1 className={styles.title}>POKE-ARENA Pokedex</h1>
         <p className={styles.subtitle}>Thế hệ 1 — {filtered.length} / 151 Pokemon</p>
-        <Link href="/arena" className={styles.galleryLink}>Xem Arena Gallery (3D) →</Link>
+        <div className={styles.navLinks}>
+          <Link href="/arena" className={styles.galleryLink}>Arena 3D Gallery →</Link>
+          <Link href="/trainers" className={styles.trainersLink}>Trainers →</Link>
+        </div>
       </header>
 
       <section className={styles.controls}>
